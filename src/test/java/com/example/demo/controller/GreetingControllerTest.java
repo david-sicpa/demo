@@ -42,4 +42,11 @@ class GreetingControllerTest {
                 .andExpect(status().isOk())
                 .andExpect(jsonPath("$.time").isNotEmpty());
     }
+
+    @Test
+    void timeRespectsFormatParameter() throws Exception {
+        mockMvc.perform(get("/api/time").param("format", "yyyy-MM-dd"))
+                .andExpect(status().isOk())
+                .andExpect(jsonPath("$.time").value(org.hamcrest.Matchers.matchesPattern("\\d{4}-\\d{2}-\\d{2}")));
+    }
 }

@@ -6,6 +6,7 @@ import org.springframework.web.bind.annotation.RequestParam;
 import org.springframework.web.bind.annotation.RestController;
 
 import java.time.OffsetDateTime;
+import java.time.format.DateTimeFormatter;
 import java.util.Map;
 
 @RestController
@@ -23,7 +24,11 @@ public class GreetingController {
     }
 
     @GetMapping("/time")
-    public Map<String, String> time() {
-        return Map.of("time", OffsetDateTime.now().toString());
+    public Map<String, String> time(@RequestParam(required = false) String format) {
+        OffsetDateTime now = OffsetDateTime.now();
+        String formatted = (format == null || format.isBlank())
+                ? now.toString()
+                : now.format(DateTimeFormatter.ofPattern(format));
+        return Map.of("time", formatted);
     }
 }
