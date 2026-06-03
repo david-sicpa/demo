@@ -35,4 +35,11 @@ class GreetingControllerTest {
                 .andExpect(status().isOk())
                 .andExpect(jsonPath("$.status").value("UP"));
     }
+
+    @Test
+    void timeReturnsCurrentTime() throws Exception {
+        mockMvc.perform(get("/api/time"))
+                .andExpect(status().isOk())
+                .andExpect(jsonPath("$.time").isNotEmpty());
+    }
 }

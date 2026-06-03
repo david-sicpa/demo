@@ -5,6 +5,7 @@ import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RequestParam;
 import org.springframework.web.bind.annotation.RestController;
 
+import java.time.OffsetDateTime;
 import java.util.Map;
 
 @RestController
@@ -19,5 +20,10 @@ public class GreetingController {
     @GetMapping("/health")
     public Map<String, String> health() {
         return Map.of("status", "UP");
+    }
+
+    @GetMapping("/time")
+    public Map<String, String> time() {
+        return Map.of("time", OffsetDateTime.now().toString());
     }
 }
